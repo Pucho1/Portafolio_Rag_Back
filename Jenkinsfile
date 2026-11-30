@@ -3,7 +3,8 @@
  *
  * Requisitos en Jenkins:
  *  - Plugins: Pipeline, Git, Docker Pipeline (el agente es un contenedor de Node).
- *  - Credencial "railway-token" (Secret text): token de PROYECTO de Railway, entorno production.
+ *  - Credencial "railway-token-portfolio-backend" (Secret text): token de PROYECTO de Railway
+ *    (solo este proyecto, entorno production). Un token por proyecto: si se filtra, solo afecta a este.
  *  - Variable global BACKEND_URL (opcional): URL pública del servicio, para la prueba final de /health.
  *
  * En Railway, el servicio NO debe desplegar solo desde GitHub: el único que despliega es este pipeline.
@@ -52,7 +53,7 @@ pipeline {
                 expression { env.GIT_BRANCH in ['main', 'origin/main'] }
             }
             environment {
-                RAILWAY_TOKEN = credentials('railway-token')
+                RAILWAY_TOKEN = credentials('railway-token-portfolio-backend')
             }
             steps {
                 // --ci: sube el código, espera al build y al despliegue, y falla si alguno falla
